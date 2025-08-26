@@ -53,7 +53,7 @@ model Product {
 
   ingredients Ingredient[]
 
-  productItem ProductItem[]
+  productItems ProductItem[]
 }
 
 // Вариации продуктов (Продукт + размер + толщина теста)
