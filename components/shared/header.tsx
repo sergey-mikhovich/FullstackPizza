@@ -2,8 +2,9 @@ import React from 'react'
 import {cn} from '@/lib/utils'
 import Image from "next/image"
 import {Button} from "@/components/ui";
-import { Container } from './container';
+import {Container, SearchInput} from '@/components/shared';
 import {ArrowRight, ShoppingCart, User} from 'lucide-react';
+import Link from "next/link";
 
 interface Props {
     className?: string
@@ -11,18 +12,25 @@ interface Props {
 
 export const Header: React.FC<Props> = ({className}) => {
     return (
-        <header className={cn('border border-b',className)}>
+        <header className={cn('border border-b', className)}>
             <Container className='flex items-center justify-between py-8'>
-                { /*Левая часть*/ }
-                <div className='flex items-center gap-4'>
-                    <Image src={'/logo.png'} alt="logo" width={35} height={35} />
-                    <div>
-                        <h1 className='text-2xl uppercase font-black'>Next Pizza</h1>
-                        <p className='text-sm text-gray-400 leading-3'>вкусней уже некуда</p>
+                { /*Левая часть*/}
+                <Link href={'/'}>
+                    <div className='flex items-center gap-4'>
+                        <Image src={'/logo.png'} alt="logo" width={35} height={35}/>
+                        <div>
+                            <h1 className='text-2xl uppercase font-black'>Next Pizza</h1>
+                            <p className='text-sm text-gray-400 leading-3'>вкусней уже некуда</p>
+                        </div>
                     </div>
+                </Link>
+
+                {/* Поиск */}
+                <div className={'mx-10 flex-1'}>
+                    <SearchInput/>
                 </div>
 
-                { /*Правая часть*/ }
+                { /*Правая часть*/}
                 <div className='flex items-center gap-3'>
                     <Button variant={'outline'} className='flex items-center gap-1'>
                         <User size={16}/>
@@ -37,7 +45,8 @@ export const Header: React.FC<Props> = ({className}) => {
                                 <ShoppingCart className='size-4 relative' strokeWidth={2}/>
                                 <b>3</b>
                             </div>
-                            <ArrowRight className='w-5 absolute right-5 opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0' />
+                            <ArrowRight
+                                className='w-5 absolute right-5 opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0'/>
                         </Button>
                     </div>
                 </div>

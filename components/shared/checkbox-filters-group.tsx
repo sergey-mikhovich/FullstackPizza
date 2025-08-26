@@ -3,7 +3,7 @@
 import React from 'react'
 import {cn} from '@/lib/utils'
 import {FilterCheckbox, FilterCheckboxProps } from './filter-checkbox'
-import {Input} from "@/components/ui";
+import {Input, Skeleton} from "@/components/ui";
 
 type Item = FilterCheckboxProps
 
@@ -12,10 +12,13 @@ interface Props {
     items: Item[]
     defaultItems: Item[]
     limit?: number
+    loading?: boolean
     searchInputPlaceholder?: string
-    onChange?: (values: string[]) => void
+    onClickCheckbox?: (id: string) => void
     defaultValues?: string[]
+    selectedIds?: Set<string>
     className?: string
+    name?: string
 }
 
 export const CheckboxFiltersGroup: React.FC<Props> = (
@@ -24,10 +27,13 @@ export const CheckboxFiltersGroup: React.FC<Props> = (
         items,
         defaultItems,
         limit = 5,
+        loading,
         searchInputPlaceholder = 'Поиск...',
-        className,
-        onChange,
+        onClickCheckbox,
         defaultValues,
+        selectedIds,
+        className,
+        name
     }
 : Props) => {
     const [showAll, setShowAll] = React.useState(false)
@@ -35,6 +41,20 @@ export const CheckboxFiltersGroup: React.FC<Props> = (
 
     const handleSearchValue = (e:  React.ChangeEvent<HTMLInputElement>) => {
         setSearchValue(e.target.value)
+    }
+
+    if (loading) {
+        return (
+            <div className={className}>
+                <p className={'font-bold mb-3'}></p>
+                {
+                    ...(new Array(limit).fill(0).map((_, i) => (
+                        <Skeleton key={i} className={'h-6 mb-4 rounded-[8px]'}/>
+                    )))
+                }
+                <Skeleton className={'w-28 h-6 mb-4 rounded-[8px]'}/>
+            </div>
+        )
     }
 
     const list = showAll ? items.filter(item => item.text.toLowerCase().includes(searchValue.toLowerCase())) : defaultItems.slice(0, limit)
@@ -60,9 +80,10 @@ export const CheckboxFiltersGroup: React.FC<Props> = (
                         key={i}
                         text={item.text}
                         value={item.value}
-                        onCheckedChange={(ids) => console.log(ids)}
+                        onCheckedChange={() => onClickCheckbox?.(item.value)}
                         endAdornment={item.endAdornment}
-                        checked={false}
+                        checked={selectedIds?.has(item.value)}
+                        name={name}
                     />
                 ))}
             </div>
