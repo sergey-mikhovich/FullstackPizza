@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  fullName String
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  role UserRole @default(USER)
+  verified DateTime
+  // Имя социальной сети, через которую пользователь зарегистрировался (Google, GitHub, ...).
+  // Если регистрация только по логину и паролю, значит провайдер отсутствует
+  provider String?
+  providerId String?
+
+  cart Cart?
+
+  orders Order[]
+
+  verificationCode VerificationCode?
+}
+
+// Категории товаров (Пиццы, Комбо, Закуски, Коктейли, ...)
+model Category {
+  id Int @id @default(autoincrement())
+  name String @unique
+  products Product[]
+}
+
+// Продукты (Чизбургер-пицца, Пепперони, Маргарита, ...)
+model Product {
+  id Int @id @default(autoincrement())
+  name String
+  imageUrl String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+  ingredients Ingredient[]
+
+  productItem ProductItem[]
+}
+
+// Вариации продуктов (Продукт + размер + толщина теста)
+model ProductItem {
+  id Int @id @default(autoincrement())
+  price Int
+  // Размер продукта (маленький/средний/большой)
+  size Int?
+  // Толщина теста (толстое/тонкое)
+  pizzaType Int?
+
+  product Product @relation(fields: [productId], references: [id])
+  productId Int
+
+  cartItems CartItem[]
+}
+
+// Ингредиенты (Томаты, Лук, Соус карри)
+model Ingredient {
+  id Int @id @default(autoincrement())
+  name String
+  price Int
+  imageUrl String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[]
+
+  cartItems CartItem[]
+}
+
+// Корзина
+model Cart {
+  id Int @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  totalAmount Int @default(0)
+  // Токен, который генерируется для пользователя, который не зарегистрирован, но добавил товар в корзину (Для
+  // обработки заказов без регистрации)
+  // Также токен создается для зарегистрированного пользователя
+  token String
+
+  user User? @relation(fields: [userId], references: [id])
+  userId Int? @unique
+
+  cartItems CartItem[]
+}
+
+model CartItem {
+  id Int @id @default(autoincrement())
+  quantity Int
+  pizzaSize Int?
+  pizzaType Int?
+
+  productItem ProductItem @relation(fields: [productItemId], references: [id])
+  productItemId Int
+
+  cart Cart @relation(fields: [cartId], references: [id])
+  cartId Int
+
+  ingredients Ingredient[]
+}
+
+enum OrderStatus {
+  PENDING
+  SUCCEEDED
+  CENCELLED
+}
+
+model Order {
+  id Int @id @default(autoincrement())
+  token String
+  totalAmount Int
+  status OrderStatus
+  paymentId String?
+  items Json
+
+  fullName String
+  email String
+  phone String
+  address String
+  comment String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User? @relation(fields: [userId], references: [id])
+  userId Int?
+}
+
+model VerificationCode {
+  id Int @id @default(autoincrement())
+
+  user User @relation(fields: [userId], references: [id])
+  userId Int @unique
+
+  code String
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, code])
+}
