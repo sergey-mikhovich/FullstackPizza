@@ -26,6 +26,8 @@ export const ProductsGroupList: React.FC<Props> = (
 ) => {
     const setActiveCategoryId = useCategoryStore((state) => state.setActiveId)
     const intersectionRef = React.useRef<RefObject<HTMLElement>>(null);
+
+    // @ts-ignore
     const intersection = useIntersection(intersectionRef, {
         threshold: 0.4
     });
@@ -37,6 +39,7 @@ export const ProductsGroupList: React.FC<Props> = (
     }, [intersection?.isIntersecting, title, categoryId])
 
     return (
+        // @ts-ignore
         <div className={cn(className)} id={title} ref={intersectionRef}>
             <Title text={title} size={'lg'} className={'font-extrabold mb-5'}/>
 

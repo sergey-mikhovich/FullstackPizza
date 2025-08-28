@@ -2,7 +2,7 @@ import React from 'react'
 import {cn} from '@/shared/lib/utils'
 import Image from "next/image"
 import {Button} from "@/shared/components/ui";
-import {Container, SearchInput} from '@/shared/components/composed';
+import {CartButton, Container, SearchInput} from '@/shared/components/composed';
 import {ArrowRight, ShoppingCart, User} from 'lucide-react';
 import Link from "next/link";
 
@@ -37,18 +37,7 @@ export const Header: React.FC<Props> = ({className}) => {
                         Войти
                     </Button>
 
-                    <div>
-                        <Button className='group relative'>
-                            <b>520р</b>
-                            <span className='h-full w-[1px] bg-white/30 mx-3'></span>
-                            <div className='flex items-center gap-1 transition duration-300 group-hover:opacity-0'>
-                                <ShoppingCart className='size-4 relative' strokeWidth={2}/>
-                                <b>3</b>
-                            </div>
-                            <ArrowRight
-                                className='w-5 absolute right-5 opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0'/>
-                        </Button>
-                    </div>
+                    <CartButton/>
                 </div>
             </Container>
         </header>
