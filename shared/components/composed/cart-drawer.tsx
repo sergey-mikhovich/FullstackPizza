@@ -40,8 +40,6 @@ export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, child
         state.cartItems
     ]))
 
-    console.log("Card items card drawer", cartItems)
-
     React.useEffect(() => {
         void fetchCartItems()
     }, [])
@@ -58,16 +56,15 @@ export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, child
             <SheetContent className={'flex flex-col justify-between pb-0 bg-[#F4F1EE] gap-0'}>
                 <SheetHeader>
                     <SheetTitle>
-                        В корзине <span className={'font-bold'}>{getPluralizeCartItemsCount(cartItems.length)}</span>
+                        В корзине <span className={'font-bold'}>{`${getPluralizeCartItemsCount(cartItems.length)}`}</span>
                     </SheetTitle>
                 </SheetHeader>
 
                 <div className={'overflow-auto scrollbar'}>
-                    <div className={'mb-2'}>
-                        {
-                            cartItems.map(item => (
+                    {
+                        cartItems.map(item => (
+                            <div key={item.id} className={'mb-2'}>
                                 <CartDrawerItem
-                                    key={item.id}
                                     id={item.id}
                                     imageUrl={item.imageUrl}
                                     details={getCartItemDetails(
@@ -81,9 +78,10 @@ export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, child
                                     onClickCountButton={(type) => handleOnClickCountButton(item.id, item.quantity, type)}
                                     onClickRemove={() => deleteCartItem(item.id)}
                                 />
-                            ))
-                        }
-                    </div>
+                            </div>
+
+                        ))
+                    }
                 </div>
 
 
@@ -95,7 +93,7 @@ export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, child
                                 <div className="flex-1 border-b border-dashed border-b-neutral-200 relative -top-1 mx-2" />
                             </span>
 
-                            <span className="font-bold text-lg">{totalAmount}</span>
+                            <span className="font-bold text-lg">{totalAmount} руб</span>
                         </div>
 
                         <Link href="/cart">

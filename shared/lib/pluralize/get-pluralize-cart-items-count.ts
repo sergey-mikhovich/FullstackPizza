@@ -7,6 +7,7 @@ export const getPluralizeCartItemsCount = (count: number) => {
         case 'one':
             return `${count} товар`
         case "two":
+        case "few":
             return `${count} товара`
         case "many":
         case "zero":

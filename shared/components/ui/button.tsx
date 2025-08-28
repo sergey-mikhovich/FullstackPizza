@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/shared/lib/utils"
+import {Loader} from "lucide-react";
 
 const buttonVariants = cva(
     'inline-flex items-center justify-center whitespace-nowrap rounded-md active:translate-y-px text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:bg-gray-500',
@@ -30,24 +31,33 @@ const buttonVariants = cva(
     },
 );
 
+export interface ButtonProps extends React.PropsWithChildren<React.ComponentProps<"button">>,
+    VariantProps<typeof buttonVariants>
+{
+  loading?: boolean;
+  asChild?: boolean
+}
+
 function Button({
   className,
   variant,
   size,
   asChild = false,
+    disabled,
+    loading,
+    children,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
+}: ButtonProps
+) {
   const Comp = asChild ? Slot : "button"
 
   return (
     <Comp
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
+      {...props}>
+      {!loading ? children : <Loader className="w-5 h-5 animate-spin" />}
+    </Comp>
   )
 }
 

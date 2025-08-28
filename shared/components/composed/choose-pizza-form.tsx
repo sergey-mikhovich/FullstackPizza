@@ -12,9 +12,10 @@ import {getPizzaDetails} from "@/shared/lib";
 interface Props {
     imageUrl: string
     name: string
+    loading?: boolean
     ingredients: Ingredient[]
     productsItems: ProductItem[]
-    onClickAddCart?: VoidFunction
+    onSubmit: (productItemId: number, ingredients: number[]) => void
     className?: string
 }
 
@@ -22,18 +23,22 @@ export const ChoosePizzaForm: React.FC<Props> = (
     {
         imageUrl,
         name,
+        loading,
         ingredients,
         productsItems,
-        onClickAddCart,
+        onSubmit,
         className
     }
 ) => {
-    const {size, type, selectedIngredients, availableSizes, setSize, setType, addIngredient} = usePizzaOptions(productsItems)
+    const {size, type, selectedIngredients, availableSizes, currentProductId, setSize, setType, addIngredient} =
+        usePizzaOptions(productsItems)
 
     const {textDetails, totalPrice} = getPizzaDetails(size, type, ingredients, productsItems, selectedIngredients)
 
     const handleOnClickAddCart = () => {
-        onClickAddCart?.()
+        if (currentProductId) {
+            onSubmit(currentProductId, Array.from(selectedIngredients))
+        }
     }
 
     return (
@@ -77,7 +82,11 @@ export const ChoosePizzaForm: React.FC<Props> = (
                 </div>
 
                 <div className={'w-full p-7 bg-white'}>
-                    <Button onClick={handleOnClickAddCart} className={'h-[55px] px-10 text-base rounded-[18px] w-full'}>
+                    <Button
+                        loading={loading}
+                        onClick={handleOnClickAddCart}
+                        className={'h-[55px] px-10 text-base rounded-[18px] w-full'}
+                    >
                         Добавить в корзину за {totalPrice} руб
                     </Button>
                 </div>

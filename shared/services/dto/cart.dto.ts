@@ -12,3 +12,8 @@ export interface CartItemDto extends CartItem {
 export interface CartDto extends Cart {
     cartItems: CartItemDto[];
 }
+
+export interface CreateCartItemDto {
+    productItemId: number
+    ingredients?: number[]
+}

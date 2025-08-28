@@ -1,5 +1,5 @@
 import {create} from "zustand";
-import {Api} from "@/shared/services";
+import {Api, CreateCartItemDto} from "@/shared/services";
 import {CartStateItem, getCartDetails} from "@/shared/lib";
 
 export interface CartState {
@@ -16,7 +16,7 @@ export interface CartState {
 
     /* Запрос на добавление товара в корзину */
     // Типизировать
-    addCartItem: (values: any) => Promise<void>;
+    addCartItem: (values: CreateCartItemDto) => Promise<void>;
 
     /* Запрос на удаление товара из корзины */
     deleteCartItem: (id: number) => Promise<void>;
@@ -74,10 +74,11 @@ export const useCartStore = create<CartState>((set) => ({
         }
     },
 
-    addCartItem: async (values: any) => {
+    addCartItem: async (values: CreateCartItemDto) => {
         try {
             set({ loading: true, error: false });
-            const data = {} as any //await Api.cart.addCartItem(values);
+            const data = await Api.cart.addCartItem(values);
+            console.log(data);
             set(getCartDetails(data));
         } catch (error) {
             console.error(error);
