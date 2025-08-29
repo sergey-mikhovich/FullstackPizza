@@ -173,7 +173,7 @@ async function main() {
         await down()
         await up()
     } catch (error) {
-        console.log(error)
+        console.error(error)
     }
 }
 
@@ -182,7 +182,7 @@ main()
         await prisma.$disconnect()
     })
     .catch(async (error) => {
-        console.log(error)
+        console.error(error)
         await prisma.$disconnect()
         process.exit(1)
     })

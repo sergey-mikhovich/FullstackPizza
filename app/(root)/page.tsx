@@ -1,17 +1,10 @@
 import {Container, Filters, ProductsGroupList, Title, TopBar} from "@/shared/components/composed";
-import {prisma} from "@/prisma/prisma-client";
+import {Suspense} from "react";
+import {findPizzas, GetSearchParams} from "@/shared/lib";
 
-export default async function Home() {
-    const categories = await prisma.category.findMany({
-        include: {
-            products: {
-                include: {
-                    ingredients: true,
-                    productItems: true
-                }
-            }
-        }
-    });
+export default async function Home({searchParams}: {searchParams: Promise<GetSearchParams>}) {
+    const data = await searchParams
+    const categories = await findPizzas(data)
 
     const filteredCategories = categories.filter(category => category.products.length > 0);
 
@@ -27,7 +20,10 @@ export default async function Home() {
               <div className='flex gap-[60px]'>
                   {/* Фильтрация */}
                   <div className='w-[250px]'>
-                      <Filters/>
+                      <Suspense>
+                          <Filters/>
+                      </Suspense>
+
                   </div>
 
                   {/* Список товаров */}

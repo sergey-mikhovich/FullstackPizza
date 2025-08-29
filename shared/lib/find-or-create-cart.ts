@@ -7,8 +7,6 @@ export const findOrCreateCart = async (token: string) => {
         }
     })
 
-    console.log("Found user cart: ", userCart, "Token: ", token)
-
     if (!userCart) {
         userCart = await prisma.cart.create({
             data: {

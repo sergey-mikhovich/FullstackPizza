@@ -4,12 +4,14 @@ import Link from "next/link";
 import { Title } from '@/shared/components/composed';
 import {Button} from "@/shared/components/ui";
 import {Plus} from "lucide-react";
+import {Ingredient} from "@prisma/client";
 
 interface Props {
     id: number
     name: string
     price: number
     imageUrl: string
+    ingredients: Ingredient[]
     className?: string
 }
 
@@ -19,6 +21,7 @@ export const ProductCard: React.FC<Props> = (
         name,
         price,
         imageUrl,
+        ingredients,
         className
     }
 ) => {
@@ -31,7 +34,9 @@ export const ProductCard: React.FC<Props> = (
 
                 <Title text={name} size={'sm'} className={'mb-1 mt-3 font-bold'}/>
 
-                <p className={'text-sm text-gray-400'}>Цыпленок, моцарелла, сыр чеддер, пармезан, сырный соус, томаты, соус альфредо, чеснок</p>
+                <p className={'text-sm text-gray-400'}>
+                    { ingredients.map((ingredient) => ingredient.name).join(', ') }
+                </p>
 
                 <div className={'flex justify-between items-center mt-4'}>
                     <span className={'text-[20px]'}>

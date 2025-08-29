@@ -6,10 +6,11 @@ import {ProductCard, Title} from '@/shared/components/composed'
 
 import {useIntersection} from 'react-use'
 import { useCategoryStore } from '@/shared/store'
+import {ProductWithRelations} from "@/@types/prisma";
 
 interface Props {
     title: string
-    items: any[]
+    items: ProductWithRelations[]
     className?: string
     listClassName?: string
     categoryId: number
@@ -52,6 +53,7 @@ export const ProductsGroupList: React.FC<Props> = (
                           name={product.name}
                           price={product.productItems[0].price}
                           imageUrl={product.imageUrl}
+                          ingredients={product.ingredients}
                       />
                     ))
                 }

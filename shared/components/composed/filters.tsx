@@ -5,6 +5,7 @@ import {cn} from '@/shared/lib/utils'
 import {Input} from "@/shared/components/ui";
 import {RangeSlider, CheckboxFiltersGroup, Title} from "@/shared/components/composed";
 import {useFilters, useIngredients, useQueryFilters} from '@/shared/hooks';
+import {pizzaSizes, pizzaTypes} from "@/shared/constants";
 
 interface Props {
     className?: string
@@ -29,10 +30,7 @@ export const Filters: React.FC<Props> = ({className}) => {
                 className={'mb-5'}
                 onClickCheckbox={filters.setPizzaType}
                 selectedValues={filters.pizzaTypes}
-                items={[
-                    {text: 'Тонкое', value: '1'},
-                    {text: 'Традиционное', value: '2'}
-                ]}
+                items={pizzaTypes.map(item => ({ text: item.name, value: item.value }))}
             />
 
             {/* Фильтр размера пиццы */}
@@ -42,11 +40,7 @@ export const Filters: React.FC<Props> = ({className}) => {
                 className={'mb-5'}
                 onClickCheckbox={filters.setSize}
                 selectedValues={filters.sizes}
-                items={[
-                    {text: '20 см', value: '20'},
-                    {text: '30 см', value: '30'},
-                    {text: '40 см', value: '40'},
-                ]}
+                items={pizzaSizes.map(item => ({ text: `${item.value} см`, value: item.value }))}
             />
 
             {/* Фильтр цен */}

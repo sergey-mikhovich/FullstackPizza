@@ -11,7 +11,7 @@ export const useQueryFilters = ({prices, sizes, pizzaTypes, selectedIngredients}
             ...prices,
             sizes: Array.from(sizes),
             pizzaTypes: Array.from(pizzaTypes),
-            selectedIngredients: Array.from(selectedIngredients),
+            ingredients: Array.from(selectedIngredients),
         }
 
         const query = qs.stringify(params, {arrayFormat: 'comma'})
