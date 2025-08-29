@@ -59,7 +59,7 @@ export const useCartStore = create<CartState>((set) => ({
             set((state) => ({
                 loading: true,
                 error: false,
-                items: state.cartItems.map((item) => (item.id === id ? { ...item, disabled: true } : item)),
+                cartItems: state.cartItems.map((item) => (item.id === id ? { ...item, disabled: true } : item)),
             }));
             const data = await Api.cart.deleteCartItem(id);
             set(getCartDetails(data));

@@ -1,45 +1,37 @@
 import {prisma} from "@/prisma/prisma-client";
 import {notFound} from "next/navigation";
-import {Container, GroupVariants, PizzaImage, Title} from "@/shared/components/composed";
+import {Container, ProductForm} from "@/shared/components/composed";
+import React from "react";
 
-export default async function ProductPage({params: { id }}: { params: { id: string } }) {
-    const product = await prisma.product.findFirst({where: {id: Number(id)}})
+export default async function ProductPage({params}: { params: Promise<{ id: string }> }) {
+    const {id} = await params
+
+    const product = await prisma.product.findFirst({
+        where: {
+            id: Number(id)
+        },
+        include: {
+            ingredients: true,
+            category: {
+                include: {
+                    products: {
+                        include: {
+                            productItems: true,
+                        },
+                    },
+                },
+            },
+            productItems: true,
+        },
+    });
 
     if (!product) {
-        return notFound()
+        return notFound();
     }
+
     return (
         <Container className={'flex flex-col my-10'}>
-            <div className={'flex flex-1'}>
-                <PizzaImage
-                    imageUrl={product.imageUrl}
-                    size={40}
-                />
-
-                <div className={'w-[490px] bg-[#FCFCFC] p-7'}>
-                    <Title text={product.name} size={'md'} className={'font-extrabold mb-1'}/>
-
-                    <p className={'text-gray-400'}>Lorem ipsum dolor sit amet</p>
-
-                    <GroupVariants
-                        items={[
-                            {
-                                name: 'Маленькая',
-                                value: '1',
-                            },
-                            {
-                                name: 'Средняя',
-                                value: '2',
-                            },
-                            {
-                                name: 'Большая',
-                                value: '3',
-                            },
-                        ]}
-                        value={"1"}
-                    />
-                </div>
-            </div>
+            <ProductForm product={product}/>
         </Container>
     )
 }
