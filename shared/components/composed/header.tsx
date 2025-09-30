@@ -3,12 +3,11 @@
 import React from 'react'
 import {cn} from '@/shared/lib/utils'
 import Image from "next/image"
-import {Button} from "@/shared/components/ui";
-import {CartButton, Container, SearchInput} from '@/shared/components/composed';
-import {User} from 'lucide-react';
+import {AuthModal, CartButton, Container, ProfileButton, SearchInput} from '@/shared/components/composed';
 import Link from "next/link";
 import {useRouter, useSearchParams} from "next/navigation";
 import toast from "react-hot-toast";
+import {useSession} from "next-auth/react";
 
 interface Props {
     hasSearch?: boolean;
@@ -17,8 +16,12 @@ interface Props {
 }
 
 export const Header: React.FC<Props> = ({hasSearch = true, hasCart = true, className}) => {
+    const [openAuthModal, setOpenAuthModal] = React.useState(false);
     const router = useRouter()
+    const {data: session} = useSession()
     const searchParams = useSearchParams()
+
+    console.log(session)
 
     React.useEffect(() => {
         let toastMessage = '';
@@ -63,11 +66,8 @@ export const Header: React.FC<Props> = ({hasSearch = true, hasCart = true, class
 
                 { /*Правая часть*/}
                 <div className='flex items-center gap-3'>
-                    <Button variant={'outline'} className='flex items-center gap-1'>
-                        <User size={16}/>
-                        Войти
-                    </Button>
-
+                    <AuthModal open={openAuthModal} onClose={() => setOpenAuthModal(false)}/>
+                    <ProfileButton onClickSignIn={() => setOpenAuthModal(true)}/>
                     {hasCart && <CartButton/>}
                 </div>
             </Container>
