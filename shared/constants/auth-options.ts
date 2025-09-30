@@ -17,7 +17,6 @@ export const authOptions: AuthOptions = {
             clientId: process.env.GITHUB_ID || '',
             clientSecret: process.env.GITHUB_SECRET || '',
             profile(profile) {
-                console.log("profile", profile)
                 return {
                     id: profile.id,
                     name: profile.name || profile.login,
@@ -76,7 +75,6 @@ export const authOptions: AuthOptions = {
     callbacks: {
         async signIn({user, account}) {
             try {
-                console.log(user, account)
                 if (account?.provider === 'credentials') {
                     return true
                 }

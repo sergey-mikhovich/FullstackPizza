@@ -21,8 +21,6 @@ export const Header: React.FC<Props> = ({hasSearch = true, hasCart = true, class
     const {data: session} = useSession()
     const searchParams = useSearchParams()
 
-    console.log(session)
-
     React.useEffect(() => {
         let toastMessage = '';
 
@@ -50,7 +48,7 @@ export const Header: React.FC<Props> = ({hasSearch = true, hasCart = true, class
                     <div className='flex items-center gap-4'>
                         <Image src={'/logo.png'} alt="logo" width={35} height={35}/>
                         <div>
-                            <h1 className='text-2xl uppercase font-black'>Next Pizza</h1>
+                            <h1 className='text-2xl uppercase font-black'>Fullstack Pizza</h1>
                             <p className='text-sm text-gray-400 leading-3'>вкусней уже некуда</p>
                         </div>
                     </div>

@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
             // Письмо о неуспешной оплате
         }
     } catch (error) {
-        console.log('[Checkout Callback] Error:', error);
+        console.error('[Checkout Callback] Error:', error);
         return NextResponse.json({ message: 'Server error' }, { status: 500 });
     }
 }
