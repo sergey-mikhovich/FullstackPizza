@@ -16,6 +16,8 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {createOrder} from "@/app/actions";
 import toast from "react-hot-toast";
 import React from "react";
+import { Api } from "@/shared/services";
+import { useSession } from "next-auth/react";
 
 export default function CheckoutPage() {
     const [submitting, setSubmitting] = React.useState(false);

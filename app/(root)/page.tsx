@@ -1,7 +1,7 @@
 import {Container, Filters, ProductsGroupList, Title, TopBar} from "@/shared/components/composed";
 import {Suspense} from "react";
 import {findPizzas, GetSearchParams} from "@/shared/lib";
-import { connection } from "next/server";
+import {Stories} from "@/shared/components/composed";
 
 export const dynamic = 'force-dynamic'
 
@@ -18,6 +18,8 @@ export default async function Home({searchParams}: {searchParams: Promise<GetSea
 
         </Container>
           <TopBar categories={filteredCategories}/>
+
+          <Stories/>
 
           <Container className='mt-10 pb-14'>
               <div className='flex gap-[60px]'>

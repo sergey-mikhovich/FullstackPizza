@@ -1,5 +1,5 @@
 import React from 'react'
-import {Button, Dialog, DialogContent, DialogTitle, LoginForm} from "@/shared/components";
+import {Button, Dialog, DialogContent, DialogTitle, LoginForm, RegisterForm} from "@/shared/components";
 import {signIn} from "next-auth/react";
 
 interface Props {
@@ -25,8 +25,7 @@ export const AuthModal: React.FC<Props> = ({open, onClose}) => {
                 {type === 'login' ? (
                     <LoginForm onClose={handleClose} />
                 ) : (
-                    <h1>Register</h1>
-                    // <RegisterForm onClose={handleClose} />
+                    <RegisterForm onClose={handleClose} />
                 )}
                 <hr/>
                 <div className={'flex gap-2'}>

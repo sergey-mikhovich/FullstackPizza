@@ -20,7 +20,7 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   role UserRole @default(USER)
-  verified DateTime
+  verified DateTime?
   // Имя социальной сети, через которую пользователь зарегистрировался (Google, GitHub, ...).
   // Если регистрация только по логину и паролю, значит провайдер отсутствует
   provider String?
@@ -157,4 +157,20 @@ model VerificationCode {
   createdAt DateTime @default(now())
 
   @@unique([userId, code])
+}
+
+model Story {
+  id Int @id @default(autoincrement())
+  previewImageUrl String
+  items StoryItem[]
+  createdAt DateTime @default(now())
+}
+
+model StoryItem {
+  id Int @id @default(autoincrement())
+  sourceUrl String
+  createdAt DateTime @default(now())
+
+  storyId Int
+  story   Story @relation(fields: [storyId], references: [id])
 }
