@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
         const token = req.cookies.get('cartToken')?.value
 
         if (!token) {
-            return NextResponse.json({totalAmount: 0, productItems: []})
+            return NextResponse.json({totalAmount: 0, cartItems: []})
         }
 
         const userCart = await prisma.cart.findFirst({

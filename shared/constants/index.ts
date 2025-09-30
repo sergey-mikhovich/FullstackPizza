@@ -4,5 +4,6 @@ export {
     pizzaTypes,
     mapPizzaType,
     type PizzaSize,
-    type PizzaType
+    type PizzaType,
 } from "./pizza"
+export {checkoutFormSchema, type CheckoutFormValues} from "./checkout-form-schema"

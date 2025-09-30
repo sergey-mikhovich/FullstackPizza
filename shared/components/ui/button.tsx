@@ -39,25 +39,26 @@ export interface ButtonProps extends React.PropsWithChildren<React.ComponentProp
 }
 
 function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-    disabled,
-    loading,
-    children,
-  ...props
-}: ButtonProps
+                  className,
+                  variant,
+                  size,
+                  asChild = false,
+                  disabled,
+                  loading,
+                  children,
+                  ...props
+                }: ButtonProps
 ) {
   const Comp = asChild ? Slot : "button"
 
   return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}>
-      {!loading ? children : <Loader className="w-5 h-5 animate-spin" />}
-    </Comp>
+      <Comp
+          disabled={disabled || loading}
+          data-slot="button"
+          className={cn(buttonVariants({ variant, size, className }))}
+          {...props}>
+        {!loading ? children : <Loader className="w-5 h-5 animate-spin" />}
+      </Comp>
   )
 }
 

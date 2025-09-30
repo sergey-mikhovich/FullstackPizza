@@ -2,49 +2,27 @@
 
 import React, {PropsWithChildren} from 'react'
 import {
+    Button,
     Sheet,
     SheetClose,
     SheetContent,
-    SheetDescription,
     SheetFooter,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
 } from "@/shared/components/ui"
-import {Button} from "@/shared/components/ui";
 import {ArrowLeft, ArrowRight} from "lucide-react";
 import Link from "next/link";
 import {CartDrawerItem, CountButtonType, Title} from "@/shared/components/composed";
 import {getCartItemDetails, getPluralizeCartItemsCount} from "@/shared/lib";
-import {useCartStore} from "@/shared/store";
 import {PizzaSize, PizzaType} from "@/shared/constants";
-import {useShallow} from "zustand/react/shallow";
-import {updateCartItemQuantity} from "@/shared/services/cart";
 import Image from "next/image";
 import {cn} from "@/shared/lib/utils";
+import {useCart} from "@/shared/hooks";
 
-interface Props {
-    className?: string
-}
-
-export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, children}) => {
-    const [
-        totalAmount,
-        fetchCartItems,
-        updateCartItemQuantity,
-        deleteCartItem,
-        cartItems
-    ] = useCartStore(useShallow(state => [
-        state.totalAmount,
-        state.fetchCartItems,
-        state.updateCartItemQuantity,
-        state.deleteCartItem,
-        state.cartItems
-    ]))
-
-    React.useEffect(() => {
-        void fetchCartItems()
-    }, [])
+export const CartDrawer: React.FC<PropsWithChildren> = ({children}) => {
+    const {totalAmount, cartItems, updateCartItemQuantity, deleteCartItem} = useCart()
+    const [redirecting, setRedirecting] = React.useState(false);
 
     const handleOnClickCountButton = (id: number, quantity: number, type: CountButtonType) => {
         const updatedQuantity = type === 'plus' ? quantity + 1 : quantity - 1
@@ -125,10 +103,14 @@ export const CartDrawer: React.FC<PropsWithChildren<Props>> = ({className, child
                                         <span className="font-bold text-lg">{totalAmount} руб</span>
                                     </div>
 
-                                    <Link href="/cart">
+                                    <Link href="/checkout">
                                         <Button
+                                            loading={redirecting}
+                                            disabled={redirecting}
                                             type="submit"
-                                            className="w-full h-12 text-base">
+                                            className="w-full h-12 text-base"
+                                            onClick={() => setRedirecting(true)}
+                                        >
                                             Оформить заказ
                                             <ArrowRight className="w-5 ml-2" />
                                         </Button>
