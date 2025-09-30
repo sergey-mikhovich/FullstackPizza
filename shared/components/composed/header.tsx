@@ -1,10 +1,14 @@
+'use client'
+
 import React from 'react'
 import {cn} from '@/shared/lib/utils'
 import Image from "next/image"
 import {Button} from "@/shared/components/ui";
 import {CartButton, Container, SearchInput} from '@/shared/components/composed';
-import {ArrowRight, ShoppingCart, User} from 'lucide-react';
+import {User} from 'lucide-react';
 import Link from "next/link";
+import {useRouter, useSearchParams} from "next/navigation";
+import toast from "react-hot-toast";
 
 interface Props {
     hasSearch?: boolean;
@@ -13,6 +17,28 @@ interface Props {
 }
 
 export const Header: React.FC<Props> = ({hasSearch = true, hasCart = true, className}) => {
+    const router = useRouter()
+    const searchParams = useSearchParams()
+
+    React.useEffect(() => {
+        let toastMessage = '';
+
+        if (searchParams.has('paid')) {
+            toastMessage = 'Заказ успешно оплачен! Информация отправлена на почту.';
+        }
+
+        // if (searchParams.has('verified')) {
+        //     toastMessage = 'Почта успешно подтверждена!';
+        // }
+
+        if (toastMessage) {
+            setTimeout(() => {
+                router.replace('/');
+                toast.success(toastMessage, {duration: 3000});
+            }, 1000);
+        }
+    }, []);
+
     return (
         <header className={cn('border-b', className)}>
             <Container className='flex items-center justify-between py-8'>

@@ -4,7 +4,7 @@ import {CheckoutFormValues} from "@/shared/constants";
 import {prisma} from "@/prisma/prisma-client";
 import { OrderStatus } from "@prisma/client";
 import {cookies} from "next/headers";
-import {sendEmail} from "@/shared/lib";
+import {createPayment, sendEmail} from "@/shared/lib";
 import {PayOrderTemplate} from "@/shared/components";
 
 export async function createOrder(data: CheckoutFormValues) {
@@ -49,7 +49,7 @@ export async function createOrder(data: CheckoutFormValues) {
         /* Создаем заказ */
         const order = await prisma.order.create({
             data: {
-                fullName: data.firstName + data.lastName,
+                fullName: data.firstName + ' ' + data.lastName,
                 email: data.email,
                 phone: data.phone,
                 address: data.address,
@@ -77,6 +77,27 @@ export async function createOrder(data: CheckoutFormValues) {
             }
         })
 
+        // const paymentData = await createPayment({
+        //     amount: order.totalAmount,
+        //     orderId: order.id,
+        //     description: 'Оплата заказа #' + order.id,
+        // })
+        //
+        // if (!paymentData) {
+        //     throw new Error('Payment data not found')
+        // }
+
+        // await prisma.order.update({
+        //     where: {
+        //         id: order.id,
+        //     },
+        //     data: {
+        //         paymentId: paymentData.id,
+        //     }
+        // })
+
+        const paymentUrl = 'http://localhost:3000'//paymentData.confirmation.confirmation_url;
+
         // await sendEmail(
         //     data.email,
         //     'Next Pizza / Оплатите заказ #' + order.id,
@@ -87,7 +108,7 @@ export async function createOrder(data: CheckoutFormValues) {
         //     })
         // )
 
-        return 'https://github.com/socketio/socket.io-chat-platform/blob/main/nginx/nginx.conf'
+        return 'http://localhost:3000'
     } catch (e) {
         console.error('[CreateOrder] Server error', e)
     }

@@ -1,6 +1,9 @@
 import {Container, Filters, ProductsGroupList, Title, TopBar} from "@/shared/components/composed";
 import {Suspense} from "react";
 import {findPizzas, GetSearchParams} from "@/shared/lib";
+import { connection } from "next/server";
+
+export const dynamic = 'force-dynamic'
 
 export default async function Home({searchParams}: {searchParams: Promise<GetSearchParams>}) {
     const data = await searchParams
