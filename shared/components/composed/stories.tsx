@@ -15,7 +15,7 @@ interface Props {
 export const Stories: React.FC<Props> = ({ className }) => {
     const [stories, setStories] = React.useState<StoryWithRelations[]>([]);
     const [open, setOpen] = React.useState(false);
-    const [selectedStory, setSelectedStory] = React.useState<StoryWithRelations>();
+    const [selectedStory, setSelectedStory] = React.useState<StoryWithRelations | null>(null);
 
     React.useEffect(() => {
         async function fetchStories() {
@@ -31,8 +31,15 @@ export const Stories: React.FC<Props> = ({ className }) => {
 
         if (story.items.length > 0) {
             setOpen(true);
+            document.body.classList.add('no-scroll');
         }
     };
+
+    const closeStory = () => {
+        setOpen(false);
+        setSelectedStory(null);
+        document.body.classList.remove('no-scroll');
+    }
 
     return (
         <>
@@ -54,14 +61,14 @@ export const Stories: React.FC<Props> = ({ className }) => {
                 ))}
 
                 {open && (
-                    <div className="absolute left-0 top-0 w-full h-full bg-black/80 flex items-center justify-center z-30">
+                    <div onClick={closeStory} className="fixed left-0 top-0 w-full h-full bg-black/80 flex items-center justify-center z-30">
                         <div className="relative">
-                            <button className="absolute -right-10 -top-5 z-30" onClick={() => setOpen(false)}>
+                            <button className="absolute -right-10 -top-5 z-30" onClick={closeStory}>
                                 <X className="absolute top-0 right-0 w-8 h-8 text-white/50" />
                             </button>
 
                             <ReactStories
-                                onAllStoriesEnd={() => setOpen(false)}
+                                onAllStoriesEnd={closeStory}
                                 stories={selectedStory?.items.map((item) => ({ url: item.sourceUrl })) || []}
                                 defaultInterval={3000}
                                 storyContainerStyles={{

@@ -30,7 +30,7 @@ export const ProductsGroupList: React.FC<Props> = (
 
     // @ts-ignore
     const intersection = useIntersection(intersectionRef, {
-        threshold: 0.4
+        threshold: 0.6
     });
 
     React.useEffect(() => {
@@ -41,7 +41,7 @@ export const ProductsGroupList: React.FC<Props> = (
 
     return (
         // @ts-ignore
-        <div className={cn(className)} id={title} ref={intersectionRef}>
+        <div className={cn('scroll-mt-[var(--app-bar-height)]', className)} id={title} ref={intersectionRef} >
             <Title text={title} size={'lg'} className={'font-extrabold mb-5'}/>
 
             <div className={cn('grid grid-cols-3 gap-[50px]', listClassName)}>

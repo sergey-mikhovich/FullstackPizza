@@ -133,6 +133,7 @@
     --input: 0 0% 90%;
     --ring: 24.6 95% 53.1%;
     --radius: 18px;
+    --app-bar-height: 90px;
   }
 }
 
@@ -179,4 +180,8 @@
 
 #nprogress .spinner-icon {
   @apply border-t-primary! border-l-primary!;
+}
+
+:root:has(.no-scroll) {
+  overflow: hidden;
 }
